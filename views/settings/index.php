@@ -20,7 +20,7 @@
         <hr style="margin: 30px 0; border: 0; border-top: 1px solid #ddd;">
         
         <h3>Configuración de WhatsApp (Notificaciones Automáticas)</h3>
-        <p style="font-size: 0.9rem; margin-bottom: 20px;">Utiliza un proveedor como Ultramsg o Green API. Los mensajes se pueden enviar manualmente desde la lista de clientes o Dashboard.</p>
+        <p style="font-size: 0.9rem; margin-bottom: 20px;">Configura aquí tu API local (Gimnasio WhatsApp API) o un proveedor externo. Los mensajes se pueden enviar manualmente desde la lista de clientes o Dashboard.</p>
 
         <div class="form-group">
             <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
@@ -30,18 +30,18 @@
         </div>
 
         <div class="form-group" style="margin-top: 20px;">
-            <label for="whatsapp_api_url">API URL</label>
-            <input type="text" name="whatsapp_api_url" class="form-control" value="<?php echo htmlspecialchars($data['whatsapp_api_url'] ?? ''); ?>" placeholder="https://api.ultramsg.com">
+            <label for="whatsapp_api_url">API URL (Para tu API local usa: <code>http://localhost:3001</code>)</label>
+            <input type="text" name="whatsapp_api_url" class="form-control" value="<?php echo htmlspecialchars($data['whatsapp_api_url'] ?? ''); ?>" placeholder="http://localhost:3001 O https://api.ultramsg.com">
         </div>
 
         <div class="form-group" style="margin-top: 20px;">
-            <label for="whatsapp_instance_id">Instance ID (Ej: instance12345)</label>
-            <input type="text" name="whatsapp_instance_id" class="form-control" value="<?php echo htmlspecialchars($data['whatsapp_instance_id'] ?? ''); ?>" placeholder="instanceID">
+            <label for="whatsapp_instance_id">Instance ID <small style="font-weight:normal; color:var(--muted-color);">(Solo para proveedor externo)</small></label>
+            <input type="text" name="whatsapp_instance_id" class="form-control" value="<?php echo htmlspecialchars($data['whatsapp_instance_id'] ?? ''); ?>" placeholder="Opcional si usas tu propia API">
         </div>
 
         <div class="form-group" style="margin-top: 20px;">
-            <label for="whatsapp_token">Token</label>
-            <input type="text" name="whatsapp_token" class="form-control" value="<?php echo htmlspecialchars($data['whatsapp_token'] ?? ''); ?>" placeholder="Token">
+            <label for="whatsapp_token">Token <small style="font-weight:normal; color:var(--muted-color);">(Solo para proveedor externo)</small></label>
+            <input type="text" name="whatsapp_token" class="form-control" value="<?php echo htmlspecialchars($data['whatsapp_token'] ?? ''); ?>" placeholder="Opcional si usas tu propia API">
         </div>
 
         <div class="form-group" style="margin-top: 20px;">

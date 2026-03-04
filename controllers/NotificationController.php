@@ -31,10 +31,19 @@ class NotificationController extends Controller
         $whatsapp_token = $this->settingModel->getSetting('whatsapp_token');
         $whatsapp_message_template = $this->settingModel->getSetting('whatsapp_message');
 
-        if (empty($whatsapp_api_url) || empty($whatsapp_instance_id) || empty($whatsapp_token)) {
-            $_SESSION['error'] = 'Falta configurar los datos de la API de WhatsApp.';
+        if (empty($whatsapp_api_url)) {
+            $_SESSION['error'] = 'Falta la URL de la API de WhatsApp.';
             $this->redirect('setting/index');
             return;
+        }
+
+        // Si es externa, requerimos instance_id y token
+        if (strpos($whatsapp_api_url, 'localhost') === false && strpos($whatsapp_api_url, '127.0.0.1') === false) {
+            if (empty($whatsapp_instance_id) || empty($whatsapp_token)) {
+                $_SESSION['error'] = 'Falta configurar el Instance ID o Token para la API de WhatsApp externa.';
+                $this->redirect('setting/index');
+                return;
+            }
         }
 
         $clients = $this->clientModel->getClientsForNotification();
@@ -53,9 +62,15 @@ class NotificationController extends Controller
             $message = str_replace('{date}', $date, $message);
 
             // Preparar payload para enviar 
-            if (strpos($whatsapp_api_url, 'localhost:3001') !== false) {
+            if (strpos($whatsapp_api_url, 'localhost') !== false || strpos($whatsapp_api_url, '127.0.0.1') !== false) {
                 // Mini API Node Local
-                $endpoint = rtrim($whatsapp_api_url, '/') . '/send';
+                $apiBase = rtrim($whatsapp_api_url, '/');
+                if (substr($apiBase, -5) !== '/send') {
+                    $endpoint = $apiBase . '/send';
+                }
+                else {
+                    $endpoint = $apiBase;
+                }
                 $data = [
                     'phone' => $phone,
                     'message' => $message
