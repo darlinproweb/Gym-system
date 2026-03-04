@@ -1,0 +1,12 @@
+(node:12844) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+C:\xampp\htdocs\Gym\whatsapp-api\node_modules\whatsapp-web.js\src\webCache\LocalWebCache.js:34
+        const version = indexHtml.match(/manifest-([\d\\.]+)\.json/)[1];
+                                                                    ^
+
+TypeError: Cannot read properties of null (reading '1')
+    at LocalWebCache.persist (C:\xampp\htdocs\Gym\whatsapp-api\node_modules\whatsapp-web.js\src\webCache\LocalWebCache.js:34:69)
+    at C:\xampp\htdocs\Gym\whatsapp-api\node_modules\whatsapp-web.js\src\Client.js:744:36
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.13.1

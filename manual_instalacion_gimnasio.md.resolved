@@ -1,0 +1,82 @@
+# 🚀 Guía de Instalación del Sistema GymPro para Clientes
+
+Esta guía te explicará paso a paso cómo instalar y configurar el sistema de gestión "GymPro" (incluyendo la base de datos y la API de notificaciones por WhatsApp) en la computadora nueva del gimnasio a la que se lo vayas a instalar.
+
+---
+
+## 🛠️ Fase 1: Requisitos Previos
+
+Antes de copiar cualquier archivo, asegúrate de instalar en la computadora del cliente (Windows) los siguientes programas esenciales:
+
+1. **XAMPP (PHP 8+ y MySQL)**
+   *   Descárgalo desde `apachefriends.org` e instálalo (con dejar seleccionado Apache y MySQL es suficiente).
+   *   Al abrir el *XAMPP Control Panel*, inicia los servicios de `Apache` y `MySQL`. Asegúrate de que arranquen en verde.
+2. **Node.js (LTS)**
+   *   Módulo que da vida al Bot de WhatsApp. Descarga la versión "Recomendada para la mayoría" (LTS) desde `nodejs.org` e instálala. Dale "Siguiente" a todo hasta finalizar.
+3. **Google Chrome**
+   *   Es indispensable que Chrome esté instalado en las rutas por defecto ([C:\Program Files\Google\Chrome\Application\chrome.exe](file:///Program%20Files/Google/Chrome/Application/chrome.exe)), ya que la API de WhatsApp en segundo plano lo utiliza en modo silencioso (Puppeteer) para conectarse.
+
+---
+
+## 📂 Fase 2: Copiar Archivos y Base de Datos
+
+1.  **Copiar el Código Fuente:**
+    *   Copia la carpeta completa de tu sistema `Gym` (incluyendo la carpeta `whatsapp-api`).
+    *   Pégala dentro del disco principal en la ruta del servidor local correspondiente a XAMPP: `C:\xampp\htdocs\Gym`.
+2.  **Importar la Base de Datos:**
+    *   Abre el navegador Chrome y ve a la dirección `http://localhost/phpmyadmin`.
+    *   Haz clic en "Nueva", crea una base de datos nueva llamada `gym_system` usando el cotejamiento `utf8mb4_general_ci`.
+    *   Selecciona la base de datos `gym_system` desde el panel izquierdo y ve a la pestaña superior llamada **Importar**.
+    *   Sube el archivo `database.sql` (que típicamente encuentras en la raíz de tu proyecto `C:\xampp\htdocs\Gym`) y haz clic en *Continuar* abajo a la derecha.
+
+---
+
+## 🤖 Fase 3: Configurar y Ocultar la API de WhatsApp
+
+Dado que le vendes un producto llave en mano, el objetivo es dejar la API andando en el fondo sin que el dueño jamás tenga que ver consolas (CMD) negras al prender su computadora.
+
+### 3.1 Primer Inicio (Para escanear el QR)
+Esto solo se hace la primera y única vez en la computadora del Gimnasio para registrar la sesión (teléfono que se usará para enviar mensajes de los cobros):
+
+1.  Abre un *Símbolo del Sistema* o *CMD* en Windows presionando Inicio y escribiendo `cmd`.
+2.  Navega a la carpeta de la Mini-API escribiendo:
+    ```cmd
+    cd C:\xampp\htdocs\Gym\whatsapp-api
+    ```
+3.  Instala rápidamente las dependencias (por si los archivos `node_modules` no se copiaron completos):
+    ```cmd
+    npm install
+    ```
+4.  Levanta la mini API por primera vez manualmente:
+    ```cmd
+    node server.js
+    ```
+5.  La consola tardará unos segundos e imprimirá un **Código QR**. Dile al cliente del gimnasio que acceda a su WhatsApp, toque los tres puntitos > *Dispositivos Vinculados* > *Vincular Dispositivo* y **escanee dicho código**.
+6.  Una vez te diga la consola `✅ WhatsApp API is READY!`, puedes **cerrar la ventana negra del CMD con la "X"**. La sesión (`LocalAuth`) ya se guardó correctamente.
+
+### 3.2 Crear el Arranque Oculto y Automático
+Haremos que esta API se prenda sola e invisible siempre que se inicie sesión en Windows:
+
+1. El sistema ya cuenta con un archivo maestro de ejecución en segundo plano llamado `start_api_hidden.vbs` (dentro de la ruta `C:\xampp\htdocs\Gym\whatsapp-api`).
+2. Toca simultáneamente las teclas `Windows + R` en el teclado para abrir el diálogo **Ejecutar**. 
+3. Escribe el siguiente comando y oprime Enter: `shell:startup`
+4. Se abrirá la **Carpeta de Inicio** de Windows. (Los programas aquí se inician al encender la PC).
+5. Ve a tu proyecto, haz una **Copia** del archivo `start_api_hidden.vbs` y **pégalo dentro de la Carpeta de Inicio** que abriste en el paso anterior.
+6. **¡Todo listo!** Ahora la mini API está programada para iniciar en modo 'fantasma' sin quejarse.
+
+---
+
+## ⚙️ Fase 4: Integración en la Interfaz (PHP)
+
+El último paso es indicarle a tu sistema GymPro que la API local Node.js ya está funcionando.
+
+1.  Abre Chrome en la PC del Cliente y entra a: `http://localhost/Gym`.
+2.  Inicia sesión (Credenciales por defecto: Usuario `admin`, Contraseña `admin123`).
+3.  Ve al Menú Lateral y selecciona **Configuración**.
+4.  Activa la casilla **"Habilitar envío de notificaciones por WhatsApp"**.
+5.  En el campo de **API URL** asegúrate de colocar exactamente la ruta local: `http://localhost:3001`
+6.  En **Instance ID** y **Token**, puedes colocar las palabras "local" (estos campos son ignorados en el código local). 
+7.  Escribe o adapta la **Plantilla del Mensaje** al gusto del Gimnasio (Asegurándote de dejar `{name}` y `{date}` intactos). 
+8. Haz clic en **Guardar Configuración**.
+
+🎉 **¡Entrega Realizada Exitosamente!** El sistema GymPro ya está 100% operativo de manera local, y con solo presionar una vez en la pestaña Clientes el botón de "Notificar Pendientes", los mensajes aterrizarán en los teléfonos automáticamente.
